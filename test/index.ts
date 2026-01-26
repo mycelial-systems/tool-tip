@@ -17,10 +17,10 @@ test('tooltip renders with content', async t => {
     const el = await waitFor('tool-tip') as ToolTip
     t.ok(el, 'should find the tool-tip element')
 
-    const popup = el.querySelector('.tool-tip__popup')
+    const popup = el.querySelector('.popup')
     t.ok(popup, 'should create popup element')
 
-    const body = el.querySelector('.tool-tip__body')
+    const body = el.querySelector('.body')
     t.equal(body?.textContent, 'Test tooltip content',
         'should have correct content')
 })
@@ -33,7 +33,7 @@ test('tooltip has correct ARIA attributes', async t => {
     `
 
     const el = await waitFor('tool-tip') as ToolTip
-    const popup = el.querySelector('.tool-tip__popup')
+    const popup = el.querySelector('.popup')
 
     t.equal(popup?.getAttribute('role'), 'tooltip',
         'popup should have role="tooltip"')
@@ -49,20 +49,20 @@ test('tooltip show/hide methods work', async t => {
     `
 
     const el = await waitFor('tool-tip') as ToolTip
-    const popup = el.querySelector('.tool-tip__popup')
+    const popup = el.querySelector('.popup')
 
     t.equal(el.open, false, 'should start closed')
 
     el.show()
     t.equal(el.open, true, 'should be open after show()')
-    t.ok(popup?.classList.contains('tool-tip__popup--visible'),
+    t.ok(popup?.classList.contains('visible'),
         'popup should be visible')
     t.equal(popup?.getAttribute('aria-hidden'), 'false',
         'aria-hidden should be false when open')
 
     el.hide()
     t.equal(el.open, false, 'should be closed after hide()')
-    t.ok(!popup?.classList.contains('tool-tip__popup--visible'),
+    t.ok(!popup?.classList.contains('visible'),
         'popup should not be visible')
 })
 

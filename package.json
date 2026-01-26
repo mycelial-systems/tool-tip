@@ -29,6 +29,7 @@
   ],
   "scripts": {
     "lint": "eslint \"./**/*.{ts,js}\"",
+    "csslint": "stylelint 'src/**/*.css'",
     "test": "esbuild ./test/index.ts --bundle --format=esm | tapout",
     "build-css": "lightningcss --nesting src/index.css -o dist/index.css",
     "build-css:min": "lightningcss --nesting --minify src/index.css -o dist/index.min.css",

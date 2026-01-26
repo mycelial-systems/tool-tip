@@ -155,7 +155,7 @@ export class ToolTip extends HTMLElement {
         newValue:string|null
     ) {
         if (name === 'content' && this.popup) {
-            const body = this.popup.querySelector('.tool-tip__body')
+            const body = this.popup.querySelector('.body')
             if (body) {
                 body.textContent = newValue || ''
             }
@@ -183,15 +183,15 @@ export class ToolTip extends HTMLElement {
 
     private createPopup () {
         this.popup = document.createElement('div')
-        this.popup.className = 'tool-tip__popup'
+        this.popup.className = 'popup'
         this.popup.setAttribute('role', 'tooltip')
         this.popup.setAttribute('aria-hidden', 'true')
         this.popup.innerHTML = `
-            <div class="tool-tip__body">${this.content}</div>
-            <div class="tool-tip__arrow"></div>
+            <div class="body">${this.content}</div>
+            <div class="arrow"></div>
         `
 
-        this.arrow = this.popup.querySelector('.tool-tip__arrow')
+        this.arrow = this.popup.querySelector('.arrow')
 
         // Append to body if hoisted, otherwise to this element's parent
         if (this.hoist) {
@@ -276,7 +276,7 @@ export class ToolTip extends HTMLElement {
         })
         if (!this.dispatchEvent(showEvent)) return
 
-        this.popup.classList.add('tool-tip__popup--visible')
+        this.popup.classList.add('visible')
         this.popup.setAttribute('aria-hidden', 'false')
 
         // Position the popup
@@ -298,7 +298,7 @@ export class ToolTip extends HTMLElement {
         })
         if (!this.dispatchEvent(hideEvent)) return
 
-        this.popup.classList.remove('tool-tip__popup--visible')
+        this.popup.classList.remove('visible')
         this.popup.setAttribute('aria-hidden', 'true')
 
         // Emit after-hide event
