@@ -1,9 +1,9 @@
 # tool-tip
-![tests](https://github.com/substrate-system/tool-tip/actions/workflows/nodejs.yml/badge.svg)
+[![tests](https://img.shields.io/github/actions/workflow/status/substrate-system/tool-tip/nodejs.yml?style=flat-square)](https://github.com/substrate-system/tool-tip/actions/workflows/nodejs.yml)
 [![types](https://img.shields.io/npm/types/@substrate-system/tool-tip?style=flat-square)](README.md)
 [![module](https://img.shields.io/badge/module-ESM%2FCJS-blue?style=flat-square)](README.md)
 [![install size](https://flat.badgen.net/packagephobia/install/@bicycle-codes/keys?cache-control=no-cache)](https://packagephobia.com/result?p=@bicycle-codes/keys)
-[![GZip size](https://img.badgesize.io/https%3A%2F%2Fesm.sh%2F%40substrate-system%2Ftool-tip%2Fes2022%2Ffile.mjs?style=flat-square&compression=gzip)](https://esm.sh/@substrate-system/tool-tip/es2022/tool-tip.mjs)
+[![GZip size](https://img.badgesize.io/https%3A%2F%2Fesm.sh%2F%40substrate-system%2Ftool-tip%2Fes2022%2Findex.mjs?style=flat-square&compression=gzip)](https://esm.sh/@substrate-system/tool-tip/es2022/tool-tip.mjs)
 [![dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square)](package.json)
 [![semantic versioning](https://img.shields.io/badge/semver-2.0.0-blue?logo=semver&style=flat-square)](https://semver.org/)
 [![Common Changelog](https://nichoth.github.io/badge/common-changelog.svg)](./CHANGELOG.md)
@@ -73,16 +73,21 @@ import '@substrate-system/tool-tip/min/css'
 This calls the global function `customElements.define`. Just import, then use
 the tag in your HTML.
 
+The target, or the element with the tooltip, should be the child of a
+`tool-tip` element.
+
 ### JS
+
 ```js
 import '@substrate-system/tool-tip'
 ```
 
 ### HTML
 ```html
-<div>
-    <tool-tip></tool-tip>
-</div>
+<tool-tip content="This is a tooltip">
+    <!-- put the target as a child of tool-tip -->
+    <button>Hover me</button>
+</tool-tip>
 ```
 
 ### pre-built
