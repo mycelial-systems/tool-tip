@@ -25,35 +25,35 @@ export class ToolTip extends HTMLElement {
     static observedAttributes = ['content', 'placement', 'disabled',
         'open', 'distance', 'skidding']
 
-    private popup: HTMLDivElement | null = null
-    private arrow: HTMLDivElement | null = null
-    private target: HTMLElement | null = null
+    private popup:HTMLDivElement|null = null
+    private arrow:HTMLDivElement|null = null
+    private target:HTMLElement|null = null
 
     private _open = false
     private _disabled = false
 
-    get content (): string {
+    get content ():string {
         return this.getAttribute('content') || ''
     }
 
-    set content (value: string) {
+    set content (value:string) {
         this.setAttribute('content', value)
     }
 
-    get placement (): Placement {
+    get placement ():Placement {
         return (this.getAttribute('placement') as Placement) || 'top'
     }
 
-    set placement (value: Placement) {
+    set placement (value:Placement) {
         this.setAttribute('placement', value)
     }
 
-    get trigger (): Trigger[] {
+    get trigger ():Trigger[] {
         const attr = this.getAttribute('trigger') || 'hover focus'
         return attr.split(' ').filter(Boolean) as Trigger[]
     }
 
-    set trigger (value: Trigger[] | string) {
+    set trigger (value:Trigger[]|string) {
         if (Array.isArray(value)) {
             this.setAttribute('trigger', value.join(' '))
         } else {

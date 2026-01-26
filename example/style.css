@@ -1,3 +1,8 @@
+/* Prevent layout shift before component JS loads */
+tool-tip:not(:defined) {
+    display: none;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -17,7 +22,7 @@ h1 {
 h2 {
     margin-top: 3rem;
     margin-bottom: 1rem;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid;
     padding-bottom: 0.5rem;
 }
 
@@ -35,8 +40,7 @@ section {
 
 button {
     padding: 0.5rem 1rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 4px;
+    border: 1px solid;
     background: #f8fafc;
     cursor: pointer;
     font-size: 0.875rem;
@@ -84,7 +88,6 @@ button:hover {
 .inline-text {
     padding: 1rem;
     background: #f8fafc;
-    border-radius: 4px;
 }
 
 .inline-text a {
@@ -96,7 +99,6 @@ button:hover {
 code {
     background: #f1f5f9;
     padding: 0.125rem 0.25rem;
-    border-radius: 2px;
     font-size: 0.875em;
 }
 

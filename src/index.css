@@ -1,4 +1,8 @@
 tool-tip {
+    &:not(:defined) {
+        display: none;
+    }
+
     /* CSS Custom Properties for customization */
     --tool-tip-max-width: 20rem;
     --tool-tip-show-delay: 150ms;
@@ -77,11 +81,4 @@ tool-tip {
     &[disabled] .popup {
         display: none;
     }
-}
-
-/**
- * Don't show until JavaScript is instantiated
- */
-tool-tip:not(:defined) {
-    display: none;
 }
