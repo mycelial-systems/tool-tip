@@ -3,126 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
     <title>tool-tip Examples</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            line-height: 1.6;
-        }
-
-        h1 {
-            margin-bottom: 2rem;
-        }
-
-        h2 {
-            margin-top: 3rem;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 0.5rem;
-        }
-
-        section {
-            margin-bottom: 2rem;
-        }
-
-        .demo-row {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            align-items: center;
-            margin: 1rem 0;
-        }
-
-        button {
-            padding: 0.5rem 1rem;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            background: #f8fafc;
-            cursor: pointer;
-            font-size: 0.875rem;
-        }
-
-        button:hover {
-            background: #f1f5f9;
-        }
-
-        .placement-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            grid-template-rows: repeat(5, 1fr);
-            gap: 0.5rem;
-            max-width: 400px;
-            margin: 2rem auto;
-        }
-
-        .placement-grid button {
-            padding: 0.5rem;
-            font-size: 0.75rem;
-        }
-
-        .placement-grid .center {
-            grid-column: 3;
-            grid-row: 3;
-            background: #e2e8f0;
-            border: none;
-            cursor: default;
-        }
-
-        .placement-grid .top { grid-column: 3; grid-row: 1; }
-        .placement-grid .top-start { grid-column: 2; grid-row: 1; }
-        .placement-grid .top-end { grid-column: 4; grid-row: 1; }
-        .placement-grid .bottom { grid-column: 3; grid-row: 5; }
-        .placement-grid .bottom-start { grid-column: 2; grid-row: 5; }
-        .placement-grid .bottom-end { grid-column: 4; grid-row: 5; }
-        .placement-grid .left { grid-column: 1; grid-row: 3; }
-        .placement-grid .left-start { grid-column: 1; grid-row: 2; }
-        .placement-grid .left-end { grid-column: 1; grid-row: 4; }
-        .placement-grid .right { grid-column: 5; grid-row: 3; }
-        .placement-grid .right-start { grid-column: 5; grid-row: 2; }
-        .placement-grid .right-end { grid-column: 5; grid-row: 4; }
-
-        .inline-text {
-            padding: 1rem;
-            background: #f8fafc;
-            border-radius: 4px;
-        }
-
-        .inline-text a {
-            color: #2563eb;
-            text-decoration: underline;
-            cursor: pointer;
-        }
-
-        code {
-            background: #f1f5f9;
-            padding: 0.125rem 0.25rem;
-            border-radius: 2px;
-            font-size: 0.875em;
-        }
-
-        /* Custom styled tooltip */
-        .custom-tooltip {
-            --tool-tip-background: #7c3aed;
-            --tool-tip-color: #fff;
-            --tool-tip-border-radius: 8px;
-            --tool-tip-padding: 0.75rem 1rem;
-        }
-
-        .warning-tooltip {
-            --tool-tip-background: #dc2626;
-        }
-
-        .info-tooltip {
-            --tool-tip-background: #0284c7;
-        }
-    </style>
 </head>
 <body>
     <h1>tool-tip</h1>
@@ -164,8 +46,6 @@
             <tool-tip content="left-end" placement="left-end" class="left-end">
                 <button>left-end</button>
             </tool-tip>
-
-            <div class="center">Target</div>
 
             <tool-tip content="right-start" placement="right-start" class="right-start">
                 <button>right-start</button>
