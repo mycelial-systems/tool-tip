@@ -4,8 +4,8 @@ import {
     assertNoViolations,
     assertWCAGCompliance
 } from '@substrate-system/tapout/axe'
-import { ToolTip } from '../src/index.js'  // eslint-disable-line
-// need to input this as a non-type so that it renders
+import '../src/index.js'
+import { type ToolTip } from '../src/index.js'
 
 test('tooltip renders with content', async t => {
     document.body.innerHTML = `
@@ -14,13 +14,13 @@ test('tooltip renders with content', async t => {
         </tool-tip>
     `
 
-    const el = await waitFor('tool-tip')
+    const el = await waitFor('tool-tip') as ToolTip
     t.ok(el, 'should find the tool-tip element')
 
-    const popup = el?.querySelector('.tool-tip__popup')
+    const popup = el.querySelector('.tool-tip__popup')
     t.ok(popup, 'should create popup element')
 
-    const body = el?.querySelector('.tool-tip__body')
+    const body = el.querySelector('.tool-tip__body')
     t.equal(body?.textContent, 'Test tooltip content',
         'should have correct content')
 })
@@ -32,8 +32,8 @@ test('tooltip has correct ARIA attributes', async t => {
         </tool-tip>
     `
 
-    const el = await waitFor('tool-tip')
-    const popup = el?.querySelector('.tool-tip__popup')
+    const el = await waitFor('tool-tip') as ToolTip
+    const popup = el.querySelector('.tool-tip__popup')
 
     t.equal(popup?.getAttribute('role'), 'tooltip',
         'popup should have role="tooltip"')
@@ -48,7 +48,7 @@ test('tooltip show/hide methods work', async t => {
         </tool-tip>
     `
 
-    const el = (await waitFor('tool-tip')) as ToolTip
+    const el = await waitFor('tool-tip') as ToolTip
     const popup = el.querySelector('.tool-tip__popup')
 
     t.equal(el.open, false, 'should start closed')
@@ -192,4 +192,9 @@ test('tooltip with inline text has no violations', async t => {
 
     await waitFor('tool-tip')
     await assertNoViolations(t)
+})
+
+test('all done', () => {
+    // @ts-expect-error tests
+    window.testsFinished = true
 })
