@@ -2,9 +2,86 @@
  * Don't show until JavaScript is instantiated
  */
 tool-tip:not(:defined) {
-	display: none;
+    display: none;
 }
 
 tool-tip {
-    background-color: red;
+    /* CSS Custom Properties for customization */
+    --tool-tip-max-width: 20rem;
+    --tool-tip-show-delay: 150ms;
+    --tool-tip-hide-delay: 0ms;
+    --tool-tip-background: #1e293b;
+    --tool-tip-color: #fff;
+    --tool-tip-border-radius: 4px;
+    --tool-tip-padding: 0.5rem 0.75rem;
+    --tool-tip-font-size: 0.875rem;
+    --tool-tip-line-height: 1.4;
+    --tool-tip-arrow-size: 8px;
+    --tool-tip-z-index: 1000;
+}
+
+.tool-tip__popup {
+    position: fixed;
+    z-index: var(--tool-tip-z-index);
+    max-width: var(--tool-tip-max-width);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity var(--tool-tip-hide-delay) ease,
+        visibility var(--tool-tip-hide-delay) ease;
+}
+
+.tool-tip__popup--visible {
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity var(--tool-tip-show-delay) ease,
+        visibility var(--tool-tip-show-delay) ease;
+}
+
+.tool-tip__body {
+    padding: var(--tool-tip-padding);
+    background: var(--tool-tip-background);
+    color: var(--tool-tip-color);
+    border-radius: var(--tool-tip-border-radius);
+    font-size: var(--tool-tip-font-size);
+    line-height: var(--tool-tip-line-height);
+    box-shadow:
+        0 4px 6px -1px rgb(0 0 0 / 0.1),
+        0 2px 4px -2px rgb(0 0 0 / 0.1);
+    word-wrap: break-word;
+}
+
+.tool-tip__arrow {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: var(--tool-tip-arrow-size) solid transparent;
+}
+
+/* Arrow positioning based on placement */
+.tool-tip__popup[data-placement^="top"] .tool-tip__arrow {
+    border-top-color: var(--tool-tip-background);
+    border-bottom: 0;
+}
+
+.tool-tip__popup[data-placement^="bottom"] .tool-tip__arrow {
+    border-bottom-color: var(--tool-tip-background);
+    border-top: 0;
+}
+
+.tool-tip__popup[data-placement^="left"] .tool-tip__arrow {
+    border-left-color: var(--tool-tip-background);
+    border-right: 0;
+}
+
+.tool-tip__popup[data-placement^="right"] .tool-tip__arrow {
+    border-right-color: var(--tool-tip-background);
+    border-left: 0;
+}
+
+/* Disabled state */
+tool-tip[disabled] .tool-tip__popup {
+    display: none;
 }

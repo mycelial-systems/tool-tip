@@ -3,10 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Example</title>
+    <title>tool-tip Examples</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        h1 {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        .demo-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        button:hover {
+            background: #f1f5f9;
+        }
+
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 0.5rem;
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .placement-grid button {
+            padding: 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .placement-grid .center {
+            grid-column: 3;
+            grid-row: 3;
+            background: #e2e8f0;
+            border: none;
+            cursor: default;
+        }
+
+        .placement-grid .top { grid-column: 3; grid-row: 1; }
+        .placement-grid .top-start { grid-column: 2; grid-row: 1; }
+        .placement-grid .top-end { grid-column: 4; grid-row: 1; }
+        .placement-grid .bottom { grid-column: 3; grid-row: 5; }
+        .placement-grid .bottom-start { grid-column: 2; grid-row: 5; }
+        .placement-grid .bottom-end { grid-column: 4; grid-row: 5; }
+        .placement-grid .left { grid-column: 1; grid-row: 3; }
+        .placement-grid .left-start { grid-column: 1; grid-row: 2; }
+        .placement-grid .left-end { grid-column: 1; grid-row: 4; }
+        .placement-grid .right { grid-column: 5; grid-row: 3; }
+        .placement-grid .right-start { grid-column: 5; grid-row: 2; }
+        .placement-grid .right-end { grid-column: 5; grid-row: 4; }
+
+        .inline-text {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 4px;
+        }
+
+        .inline-text a {
+            color: #2563eb;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.125rem 0.25rem;
+            border-radius: 2px;
+            font-size: 0.875em;
+        }
+
+        /* Custom styled tooltip */
+        .custom-tooltip {
+            --tool-tip-background: #7c3aed;
+            --tool-tip-color: #fff;
+            --tool-tip-border-radius: 8px;
+            --tool-tip-padding: 0.75rem 1rem;
+        }
+
+        .warning-tooltip {
+            --tool-tip-background: #dc2626;
+        }
+
+        .info-tooltip {
+            --tool-tip-background: #0284c7;
+        }
+    </style>
 </head>
 <body>
-    <tool-tip></tool-tip>
+    <h1>tool-tip</h1>
+    <p>A web component for tooltips. Hover over elements to see the tooltip.</p>
+
+    <h2>Basic Usage</h2>
+    <section>
+        <div class="demo-row">
+            <tool-tip content="This is a tooltip">
+                <button>Hover me</button>
+            </tool-tip>
+
+            <tool-tip content="Focused elements show tooltips too">
+                <button>Tab to focus</button>
+            </tool-tip>
+        </div>
+    </section>
+
+    <h2>Placement</h2>
+    <section>
+        <p>Tooltips can be positioned on any side of the target element.</p>
+        <div class="placement-grid">
+            <tool-tip content="top-start" placement="top-start" class="top-start">
+                <button>top-start</button>
+            </tool-tip>
+            <tool-tip content="top" placement="top" class="top">
+                <button>top</button>
+            </tool-tip>
+            <tool-tip content="top-end" placement="top-end" class="top-end">
+                <button>top-end</button>
+            </tool-tip>
+
+            <tool-tip content="left-start" placement="left-start" class="left-start">
+                <button>left-start</button>
+            </tool-tip>
+            <tool-tip content="left" placement="left" class="left">
+                <button>left</button>
+            </tool-tip>
+            <tool-tip content="left-end" placement="left-end" class="left-end">
+                <button>left-end</button>
+            </tool-tip>
+
+            <div class="center">Target</div>
+
+            <tool-tip content="right-start" placement="right-start" class="right-start">
+                <button>right-start</button>
+            </tool-tip>
+            <tool-tip content="right" placement="right" class="right">
+                <button>right</button>
+            </tool-tip>
+            <tool-tip content="right-end" placement="right-end" class="right-end">
+                <button>right-end</button>
+            </tool-tip>
+
+            <tool-tip content="bottom-start" placement="bottom-start" class="bottom-start">
+                <button>bottom-start</button>
+            </tool-tip>
+            <tool-tip content="bottom" placement="bottom" class="bottom">
+                <button>bottom</button>
+            </tool-tip>
+            <tool-tip content="bottom-end" placement="bottom-end" class="bottom-end">
+                <button>bottom-end</button>
+            </tool-tip>
+        </div>
+    </section>
+
+    <h2>Click Trigger</h2>
+    <section>
+        <p>Tooltips can be triggered by click instead of hover.</p>
+        <div class="demo-row">
+            <tool-tip content="Click to toggle this tooltip" trigger="click">
+                <button>Click me</button>
+            </tool-tip>
+        </div>
+    </section>
+
+    <h2>Programmatic Control</h2>
+    <section>
+        <p>Use the <code>open</code> attribute or <code>show()</code>/<code>hide()</code> methods.</p>
+        <div class="demo-row">
+            <tool-tip content="Manually controlled tooltip" trigger="manual" id="manual-tooltip">
+                <button>Manual tooltip target</button>
+            </tool-tip>
+            <button onclick="document.getElementById('manual-tooltip').show()">Show</button>
+            <button onclick="document.getElementById('manual-tooltip').hide()">Hide</button>
+        </div>
+    </section>
+
+    <h2>Disabled State</h2>
+    <section>
+        <p>Tooltips can be disabled.</p>
+        <div class="demo-row">
+            <tool-tip content="You won't see this" disabled id="disabled-tooltip">
+                <button>Disabled tooltip</button>
+            </tool-tip>
+            <button onclick="toggleDisabled()">Toggle disabled</button>
+        </div>
+    </section>
+
+    <h2>Inline Text</h2>
+    <section>
+        <p>Tooltips work on any element, including inline text.</p>
+        <div class="inline-text">
+            This is a paragraph with a
+            <tool-tip content="Hypertext Markup Language">
+                <a>HTML</a>
+            </tool-tip>
+            tooltip, and another one for
+            <tool-tip content="Cascading Style Sheets">
+                <a>CSS</a>
+            </tool-tip>.
+        </div>
+    </section>
+
+    <h2>Distance & Skidding</h2>
+    <section>
+        <p>Control the distance from the target and lateral offset.</p>
+        <div class="demo-row">
+            <tool-tip content="Distance: 20px" distance="20">
+                <button>Large distance</button>
+            </tool-tip>
+            <tool-tip content="Skidding: 20px" skidding="20">
+                <button>Skidding</button>
+            </tool-tip>
+        </div>
+    </section>
+
+    <h2>Custom Styling</h2>
+    <section>
+        <p>Customize appearance with CSS custom properties.</p>
+        <div class="demo-row">
+            <tool-tip content="Purple custom tooltip" class="custom-tooltip">
+                <button>Custom style</button>
+            </tool-tip>
+            <tool-tip content="Warning: This is dangerous!" class="warning-tooltip">
+                <button>Warning</button>
+            </tool-tip>
+            <tool-tip content="Here's some helpful info" class="info-tooltip">
+                <button>Info</button>
+            </tool-tip>
+        </div>
+    </section>
+
+    <h2>Long Content</h2>
+    <section>
+        <p>Tooltips automatically wrap long content.</p>
+        <div class="demo-row">
+            <tool-tip content="This is a much longer tooltip that will wrap to multiple lines because it has quite a bit of content that needs to be displayed.">
+                <button>Long tooltip</button>
+            </tool-tip>
+        </div>
+    </section>
+
     <script type="module" src="./index.ts"></script>
-  </body>
+    <script>
+        function toggleDisabled() {
+            const tooltip = document.getElementById('disabled-tooltip');
+            tooltip.disabled = !tooltip.disabled;
+        }
+    </script>
+</body>
 </html>
