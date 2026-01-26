@@ -1,3 +1,5 @@
+import { define } from '@substrate-system/web-component/util'
+
 // for document.querySelector
 declare global {
     interface HTMLElementTagNameMap {
@@ -74,11 +76,11 @@ export class ToolTip extends HTMLElement {
         }
     }
 
-    get open (): boolean {
+    get open ():boolean {
         return this._open
     }
 
-    set open (value: boolean) {
+    set open (value:boolean) {
         if (this._disabled) return
         const wasOpen = this._open
         this._open = value
@@ -90,27 +92,27 @@ export class ToolTip extends HTMLElement {
         }
     }
 
-    get distance (): number {
+    get distance ():number {
         return parseInt(this.getAttribute('distance') || '8', 10)
     }
 
-    set distance (value: number) {
+    set distance (value:number) {
         this.setAttribute('distance', String(value))
     }
 
-    get skidding (): number {
+    get skidding ():number {
         return parseInt(this.getAttribute('skidding') || '0', 10)
     }
 
-    set skidding (value: number) {
+    set skidding (value:number) {
         this.setAttribute('skidding', String(value))
     }
 
-    get hoist (): boolean {
+    get hoist ():boolean {
         return this.hasAttribute('hoist')
     }
 
-    set hoist (value: boolean) {
+    set hoist (value:boolean) {
         if (value) {
             this.setAttribute('hoist', '')
         } else {
@@ -229,7 +231,6 @@ export class ToolTip extends HTMLElement {
 
         this.target.removeEventListener('mouseenter', this.handleMouseEnter)
         this.target.removeEventListener('mouseleave', this.handleMouseLeave)
-        this.target.removeEventListener('focus', this.handleFocus)
         this.target.removeEventListener('blur', this.handleBlur)
         this.target.removeEventListener('click', this.handleClick)
         this.target.removeEventListener('keydown', this.handleKeyDown)
@@ -511,6 +512,4 @@ export class ToolTip extends HTMLElement {
     }
 }
 
-if ('customElements' in window) {
-    customElements.define('tool-tip', ToolTip)
-}
+define('tool-tip', ToolTip)
