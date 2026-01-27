@@ -21,15 +21,15 @@ export type Placement =
     | 'left-start'
     | 'left-end'
 
-export type Trigger = 'hover' | 'focus' | 'click' | 'manual'
+export type Trigger = 'hover'|'focus'|'click'|'manual'
 
 export class ToolTip extends HTMLElement {
     static observedAttributes = ['content', 'placement', 'disabled',
         'open', 'distance', 'skidding', 'delay']
 
-    private popup: HTMLDivElement | null = null
-    private arrow: HTMLDivElement | null = null
-    private target: HTMLElement | null = null
+    private popup:HTMLDivElement|null = null
+    private arrow:HTMLDivElement|null = null
+    private target:HTMLElement|null = null
 
     private _open = false
     private _disabled = false
