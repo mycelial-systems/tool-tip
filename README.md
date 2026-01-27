@@ -19,9 +19,11 @@ Webcomponent for tooltips &mdash; text when you hover.
 <!-- toc -->
 
 - [Install](#install)
+- [Example](#example)
 - [API](#api)
   * [ESM](#esm)
   * [Common JS](#common-js)
+- [Attributes](#attributes)
 - [CSS](#css)
   * [Import CSS](#import-css)
 - [Use](#use)
