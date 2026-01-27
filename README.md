@@ -39,6 +39,15 @@ Webcomponent for tooltips &mdash; text when you hover.
 npm i -S @substrate-system/tool-tip
 ```
 
+## Example
+
+```html
+<tool-tip content="This is a tooltip">
+    <!-- put the target as a child of tool-tip -->
+    <button>Hover me</button>
+</tool-tip>
+```
+
 ## API
 
 This exposes ESM and common JS via
@@ -53,6 +62,19 @@ import { ToolTip } from '@substrate-system/tool-tip'
 ```js
 require('@substrate-system/tool-tip')
 ```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `content` | `string` | `""` | The text content of the tooltip. |
+| `placement` | `Placement` | `"top"` | Where to place the tooltip relative to the target. |
+| `trigger` | `string` | `"hover focus"` | Space-separated list of triggers: `hover`, `focus`, `click`, `manual`. |
+| `disabled` | `boolean` | `false` | If true, the tooltip will not be shown. |
+| `distance` | `number` | `8` | Distance in pixels from the target. |
+| `skidding` | `number` | `0` | Lateral offset in pixels. |
+| `delay` | `number` | `0` | Delay in milliseconds before showing the tooltip on hover. |
+| `hoist` | `boolean` | `false` | If true, the tooltip will be appended to `document.body`. |
 
 ## CSS
 

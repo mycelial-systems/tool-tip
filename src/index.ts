@@ -21,19 +21,21 @@ export type Placement =
     | 'left-start'
     | 'left-end'
 
-export type Trigger = 'hover'|'focus'|'click'|'manual'
+export type Trigger = 'hover' | 'focus' | 'click' | 'manual'
 
 export class ToolTip extends HTMLElement {
     static observedAttributes = ['content', 'placement', 'disabled',
-        'open', 'distance', 'skidding']
+        'open', 'distance', 'skidding', 'delay']
 
-    private popup:HTMLDivElement|null = null
-    private arrow:HTMLDivElement|null = null
-    private target:HTMLElement|null = null
+    private popup: HTMLDivElement | null = null
+    private arrow: HTMLDivElement | null = null
+    private target: HTMLElement | null = null
 
     private _open = false
     private _disabled = false
+    private _showTimeout:number|null = null
 
+    /** The text content of the tooltip. */
     get content ():string {
         return this.getAttribute('content') || ''
     }
@@ -42,6 +44,7 @@ export class ToolTip extends HTMLElement {
         this.setAttribute('content', value)
     }
 
+    /** Where to place the tooltip relative to the target. Defaults to 'top'. */
     get placement ():Placement {
         return (this.getAttribute('placement') as Placement) || 'top'
     }
@@ -50,6 +53,7 @@ export class ToolTip extends HTMLElement {
         this.setAttribute('placement', value)
     }
 
+    /** Space-separated list of triggers. Defaults to 'hover focus'. */
     get trigger ():Trigger[] {
         const attr = this.getAttribute('trigger') || 'hover focus'
         return attr.split(' ').filter(Boolean) as Trigger[]
@@ -63,11 +67,12 @@ export class ToolTip extends HTMLElement {
         }
     }
 
-    get disabled (): boolean {
+    /** Whether the tooltip is disabled. */
+    get disabled ():boolean {
         return this._disabled
     }
 
-    set disabled (value: boolean) {
+    set disabled (value:boolean) {
         this._disabled = value
         if (value) {
             this.setAttribute('disabled', '')
@@ -92,6 +97,7 @@ export class ToolTip extends HTMLElement {
         }
     }
 
+    /** Distance in pixels from the target. Defaults to 8. */
     get distance ():number {
         return parseInt(this.getAttribute('distance') || '8', 10)
     }
@@ -100,12 +106,22 @@ export class ToolTip extends HTMLElement {
         this.setAttribute('distance', String(value))
     }
 
+    /** Lateral offset in pixels. Defaults to 0. */
     get skidding ():number {
         return parseInt(this.getAttribute('skidding') || '0', 10)
     }
 
     set skidding (value:number) {
         this.setAttribute('skidding', String(value))
+    }
+
+    /** Delay in milliseconds before showing the tooltip on hover. Defaults to 0. */
+    get delay ():number {
+        return parseInt(this.getAttribute('delay') || '0', 10)
+    }
+
+    set delay (value:number) {
+        this.setAttribute('delay', String(value))
     }
 
     get hoist ():boolean {
@@ -260,7 +276,7 @@ export class ToolTip extends HTMLElement {
         }
     }
 
-    private handleKeyDown = (event: KeyboardEvent) => {
+    private handleKeyDown = (event:KeyboardEvent) => {
         // Close tooltip on Escape
         if (event.key === 'Escape' && this._open) {
             this.hide()
@@ -437,7 +453,10 @@ export class ToolTip extends HTMLElement {
         }
     }
 
-    private getOptimalPlacement (targetRect:DOMRect, popupRect:DOMRect):Placement {
+    private getOptimalPlacement (
+        targetRect:DOMRect,
+        popupRect:DOMRect
+    ):Placement {
         const placement = this.placement
         const viewportWidth = window.innerWidth
         const viewportHeight = window.innerHeight
@@ -455,9 +474,9 @@ export class ToolTip extends HTMLElement {
         }
 
         // Get the base direction from the placement
-        const baseDirection = placement.split('-')[0] as 'top'|
-            'bottom'|
-            'left'|
+        const baseDirection = placement.split('-')[0] as 'top' |
+            'bottom' |
+            'left' |
             'right'
 
         // If preferred placement fits, use it
@@ -474,7 +493,7 @@ export class ToolTip extends HTMLElement {
         }
 
         const opposite = opposites[baseDirection] as
-            'top'|'bottom'|'left'|'right'
+            'top' | 'bottom' | 'left' | 'right'
         if (fits[opposite]) {
             // Return the opposite with the same alignment
             const alignment = (placement.includes('-') ?
@@ -500,14 +519,28 @@ export class ToolTip extends HTMLElement {
      * Programmatically show the tooltip
      */
     show () {
-        if (this._disabled) return
-        this.open = true
+        if (this._disabled || this._open) return
+
+        const delay = this.delay
+        if (delay > 0) {
+            if (this._showTimeout) return
+            this._showTimeout = window.setTimeout(() => {
+                this.open = true
+                this._showTimeout = null
+            }, delay)
+        } else {
+            this.open = true
+        }
     }
 
     /**
      * Programmatically hide the tooltip
      */
     hide () {
+        if (this._showTimeout) {
+            window.clearTimeout(this._showTimeout)
+            this._showTimeout = null
+        }
         this.open = false
     }
 }
