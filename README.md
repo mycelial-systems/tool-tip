@@ -78,6 +78,28 @@ require('@substrate-system/tool-tip')
 | `delay` | `number` | `0` | Delay in milliseconds before showing the tooltip on hover. |
 | `hoist` | `boolean` | `false` | If true, the tooltip will be appended to `document.body`. |
 
+### `placement`
+
+```html
+<tool-tip content="example" placement="left"></tool-tip>
+```
+
+```ts
+export type Placement =
+    | 'top'
+    | 'top-start'
+    | 'top-end'
+    | 'right'
+    | 'right-start'
+    | 'right-end'
+    | 'bottom'
+    | 'bottom-start'
+    | 'bottom-end'
+    | 'left'
+    | 'left-start'
+    | 'left-end'
+```
+
 ## CSS
 
 ### Import CSS
