@@ -24,6 +24,7 @@ export type Placement =
 export type Trigger = 'hover'|'focus'|'click'|'manual'
 
 export class ToolTip extends HTMLElement {
+    static TAG = 'tool-tip'
     static observedAttributes = ['content', 'placement', 'disabled',
         'open', 'distance', 'skidding', 'delay']
 
@@ -545,4 +546,4 @@ export class ToolTip extends HTMLElement {
     }
 }
 
-define('tool-tip', ToolTip)
+define(ToolTip.TAG, ToolTip)
