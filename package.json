@@ -1,6 +1,6 @@
 {
   "name": "@substrate-system/tool-tip",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Tooltips for when you hover",
   "type": "module",
   "exports": {
