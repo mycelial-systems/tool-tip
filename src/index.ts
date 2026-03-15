@@ -475,10 +475,11 @@ export class ToolTip extends HTMLElement {
         }
 
         // Get the base direction from the placement
-        const baseDirection = placement.split('-')[0] as 'top' |
-            'bottom' |
-            'left' |
-            'right'
+        const baseDirection = placement.split('-')[0] as
+            | 'top'
+            | 'bottom'
+            | 'left'
+            | 'right'
 
         // If preferred placement fits, use it
         if (fits[baseDirection]) {
@@ -486,7 +487,7 @@ export class ToolTip extends HTMLElement {
         }
 
         // Find the best alternative
-        const opposites: Record<string, string> = {
+        const opposites:Record<string, string> = {
             top: 'bottom',
             bottom: 'top',
             left: 'right',
